@@ -1,0 +1,218 @@
+html,
+body,
+#root {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+
+    min-width: 320px;
+    background: #f7f7f7;
+}
+
+/* No color filters: we use real colored icons now (classes retained if needed elsewhere) */
+
+.map-overlay {
+    position: fixed;
+    top: 12px;
+    left: 12px;
+    z-index: 1000;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.chip {
+    background: rgba(255, 255, 255, 0.9);
+    backdrop-filter: blur(3px);
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    border-radius: 24px;
+    padding: 8px 12px;
+    font-size: 14px;
+    color: #222;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+.chip.error {
+    border-color: #d32f2f;
+    color: #b71c1c;
+}
+
+.refresh-btn {
+    position: fixed;
+    top: 12px;
+    right: 12px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+}
+.refresh-btn:hover {
+    filter: brightness(0.98);
+}
+.refresh-btn .material-icons {
+    font-size: 22px;
+    color: #333;
+}
+
+/* Locate (center on me) button under refresh */
+.locate-btn {
+    position: fixed;
+    top: 64px;
+    right: 12px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+}
+.locate-btn .material-icons {
+    font-size: 22px;
+    color: #333;
+}
+
+/* Panel toggle button under refresh */
+.panel-toggle-btn {
+    position: fixed;
+    top: 116px; /* below locate */
+    right: 12px;
+    z-index: 1000;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: 1px solid rgba(0, 0, 0, 0.1);
+    background: rgba(255, 255, 255, 0.95);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.12);
+    cursor: pointer;
+}
+.panel-toggle-btn .material-icons {
+    font-size: 22px;
+    color: #333;
+}
+
+/* When side panel is open, shift the top-right buttons left by panel width */
+.app-root.panel-open .refresh-btn,
+.app-root.panel-open .locate-btn,
+.app-root.panel-open .panel-toggle-btn {
+    right: 332px; /* panel width (320) + small gutter (12) */
+}
+
+/* Side panel (no animation) */
+.side-panel {
+    position: fixed;
+    top: 0;
+    right: 0;
+    height: 100vh;
+    width: 320px;
+    background: #fff;
+    box-shadow: -2px 0 12px rgba(0, 0, 0, 0.12);
+    z-index: 900;
+    transform: translateX(100%);
+    /* No transition to make it instant */
+}
+.side-panel.open {
+    transform: translateX(0);
+}
+
+.panel-header {
+    padding: 12px 12px 0 12px;
+}
+.panel-title {
+    font-weight: 600;
+    font-size: 16px;
+}
+.panel-controls label {
+    display: block;
+}
+.panel-controls select {
+    margin-left: 6px;
+}
+.filters {
+    display: flex;
+    gap: 10px;
+}
+.panel-list {
+    padding: 8px 12px 16px 12px;
+    overflow: auto;
+    height: calc(100% - 56px);
+}
+.station-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    margin: 8px 0;
+    padding: 10px 12px;
+    background: #fafafa;
+    border: 1px solid rgba(0, 0, 0, 0.08);
+    border-radius: 8px;
+    cursor: pointer;
+}
+.station-item:hover {
+    filter: brightness(0.98);
+}
+.station-item.empty {
+    border-color: #e53935;
+}
+.station-item.with {
+    border-color: #43a047;
+}
+
+.station-name {
+    font-weight: 600;
+    margin-bottom: 6px;
+}
+.station-meta {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+.badge {
+    font-size: 12px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    background: #eee;
+}
+.badge.with {
+    background: #e8f5e9;
+    color: #2e7d32;
+}
+.badge.free {
+    background: #e3f2fd;
+    color: #1565c0;
+}
+.badge.pct {
+    background: #fff3e0;
+    color: #ef6c00;
+}
+
+.fillbar {
+    margin-top: 8px;
+}
+.fillbar-track {
+    height: 6px;
+    width: 100%;
+    background: #eee;
+    border-radius: 999px;
+    overflow: hidden;
+}
+.fillbar-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ef5350, #66bb6a);
+}
